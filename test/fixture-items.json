@@ -1,0 +1,17 @@
+{
+  "items": [
+    { "id": 10, "type": "entry", "title": "Series parent: platform metrics", "path": "/entry/platform-metrics/", "author_is_owner": true, "audience": "internal", "modified": "2026-12-01T10:00:00Z", "topics": ["platform"], "topic_primary": 1, "refs": [], "series": 0, "dek": "Where the platform metrics series starts.", "as_of": "", "expires": "", "visitors": 40, "text": "Platform metrics overview." },
+    { "id": 11, "type": "entry", "title": "Metrics: November", "path": "/entry/metrics-nov/", "author_is_owner": true, "audience": "internal", "modified": "2026-12-02T10:00:00Z", "topics": ["platform"], "topic_primary": 1, "refs": [12], "series": 10, "dek": "", "as_of": "2026-11", "expires": "2026-01-01", "visitors": 120, "text": "November numbers." },
+    { "id": 12, "type": "deck", "title": "Cache hit-rate deck", "path": "/deck/cache-hit-rate/", "author_is_owner": true, "audience": "internal", "modified": "2026-11-20T10:00:00Z", "topics": ["caching"], "topic_primary": 2, "refs": [], "series": 0, "dek": "Why cache hit rates fall.", "as_of": "", "expires": "", "visitors": 300, "text": "Hit-rate causes." },
+    { "id": 13, "type": "deck", "title": "Quarterly review (shared)", "path": "/deck/quarterly-review/", "author_is_owner": true, "audience": "shared", "modified": "2026-11-15T10:00:00Z", "topics": ["general"], "topic_primary": 5, "refs": [], "series": 0, "dek": "Monthly review.", "as_of": "2026-10", "expires": "", "visitors": 15, "text": "Confidential review.", "shared_with": "someone@example.invalid" },
+    { "id": 14, "type": "entry", "title": "Personal notes", "path": "/entry/personal-notes/", "author_is_owner": true, "audience": "personal", "modified": "2026-11-10T10:00:00Z", "topics": ["general"], "topic_primary": 5, "refs": [], "series": 0, "dek": "", "as_of": "", "expires": "", "visitors": 2, "text": "Private thoughts." },
+    { "id": 15, "type": "entry", "title": "Someone else's entry", "path": "/entry/other/", "author_is_owner": false, "audience": "internal", "modified": "2026-11-05T10:00:00Z", "topics": ["plugins"], "topic_primary": 4, "refs": [], "series": 0, "dek": "", "as_of": "", "expires": "", "visitors": 8, "text": "ACF thoughts." }
+  ],
+  "terms": { "topics": [
+    { "id": 1, "slug": "platform", "name": "Platform", "count": 2 },
+    { "id": 2, "slug": "caching", "name": "Caching", "count": 1 },
+    { "id": 3, "slug": "hosting", "name": "Hosting", "count": 0 },
+    { "id": 4, "slug": "plugins", "name": "Plugins", "count": 1 },
+    { "id": 5, "slug": "general", "name": "General", "count": 2 }
+  ] }
+}

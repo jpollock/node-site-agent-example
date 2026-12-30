@@ -1,0 +1,11 @@
+# WP Engine Headless configuration
+build:
+  command: npm run build
+
+start:
+  command: node server.mjs
+
+nodejs:
+  version: 22
+
+port: $PORT

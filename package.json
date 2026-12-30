@@ -1,0 +1,17 @@
+{
+  "name": "node-site-agent-example",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "A site agent in Node on WP Engine Headless: a daily organizer that proposes metadata changes to a WordPress site for a person to review.",
+  "main": "server.mjs",
+  "scripts": {
+    "start": "node server.mjs",
+    "build": "echo 'No build step'",
+    "test": "node --test test/*.test.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "license": "MIT"
+}

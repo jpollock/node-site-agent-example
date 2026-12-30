@@ -1,0 +1,22 @@
+{
+  "name": "knowledge-hub",
+  "description": "a knowledge site of entries (posts) and decks (slide presentations)",
+  "content": [
+    { "post_type": "entry" },
+    { "post_type": "deck", "body_meta": "slides_html" }
+  ],
+  "scope": { "owner_only": true },
+  "fields": {
+    "topics": { "kind": "terms", "taxonomy": "topic", "label": "topic", "primary": "topic_primary", "types": { "primary": "set-primary-topic" } },
+    "refs": { "kind": "relations", "acf": true, "types": { "add": "add-ref", "remove": "remove-ref" } },
+    "series": { "kind": "relation", "acf": true, "target_type": "entry", "hint": "the id of the entry that heads the series" },
+    "dek": { "kind": "text", "acf": true, "max": 160, "hint": "a one-line summary" },
+    "as_of": { "kind": "date", "acf": true, "format": "period", "hint": "the period the data covers" },
+    "expires": { "kind": "date", "acf": true, "future": true, "hint": "the date after which the content is stale" }
+  },
+  "grouping": "topics",
+  "series": "series",
+  "audience": { "meta": "audience", "default": "internal", "order": ["internal", "shared", "personal"], "grouped": "shared", "group_meta": "shared_with" },
+  "signals": { "visitors": "wpe_analytics_visitor_count" },
+  "caps": { "field": 15, "structure": 3 }
+}

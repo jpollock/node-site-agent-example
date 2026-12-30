@@ -1,0 +1,20 @@
+{
+  "name": "wordpress-basic",
+  "description": "a WordPress site of posts and pages",
+  "content": [
+    { "post_type": "post" },
+    { "post_type": "page" }
+  ],
+  "scope": { "owner_only": false },
+  "fields": {
+    "categories": { "kind": "terms", "taxonomy": "category", "label": "category" },
+    "tags": { "kind": "terms", "taxonomy": "post_tag", "label": "tag" },
+    "summary": { "kind": "text", "source": "excerpt", "max": 300, "hint": "a one- or two-sentence summary" },
+    "related": { "kind": "relations", "meta": "related_posts" },
+    "reviewed": { "kind": "date", "meta": "last_reviewed", "editable": false, "hint": "when someone last checked the content" }
+  },
+  "grouping": "categories",
+  "audience": null,
+  "signals": { "visitors": "wpe_analytics_visitor_count" },
+  "caps": { "field": 15, "structure": 3 }
+}
