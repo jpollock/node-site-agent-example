@@ -33,6 +33,7 @@ This takes a WordPress site and a fresh copy of this repository to a first propo
    | `BRIDGE_SECRET` | Optional: the bridge's shared secret (step 6) |
    | `MODEL` | Optional: a model ID; default `anthropic/claude-sonnet-5-5` |
    | `GATEWAY_URL` | Optional: the AI API's base URL; default `https://api.ai.wpengine.com` |
+   | `MAX_TOKENS` | Optional: the reply budget, the model's reasoning included; default `32000`. Much lower and the answer can be cut off, which the proposal's stats report as hitting the token limit |
 
    To find the collection ID, list your collections and pick the site's:
 

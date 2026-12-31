@@ -65,11 +65,11 @@ test("prompt caps suggestions at 18 and keeps deks to the item's own text", () =
   assert.match(system, /dek must summarize only that item's own text/i);
 });
 
-test("chat asks for 8000 tokens by default", async () => {
+test("chat asks for 32000 tokens by default (room for reasoning and the answer)", async () => {
   const { chat } = await import("../lib/ai.mjs");
   process.env.AI_API_KEY ??= "test-key";
   let sent;
   const fetch = async (_u, init) => { sent = JSON.parse(init.body); return new Response(JSON.stringify({ choices: [{ message: { content: "ok" } }] }), { status: 200 }); };
   await chat("s", "u", { fetch });
-  assert.equal(sent.max_tokens, 8000);
+  assert.equal(sent.max_tokens, 32000);
 });

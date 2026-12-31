@@ -65,6 +65,60 @@ test("runOnce with empty model output files an empty proposal", async () => {
   assert.equal(r.error, undefined);
 });
 
+test("an unusable answer is asked for once more, and the second answer is filed", async () => {
+  const site = fakeSite(); env(site);
+  const answers = [{ text: "", finish: "length" }, modelAnswer];
+  let calls = 0;
+  const r = await runOnce({ now: NOW, deps: { ...deps(site), chat: async () => answers[calls++] } });
+  assert.equal(calls, 2);
+  assert.equal(r.error, undefined);
+  const p = site.submitted[0];
+  assert.equal(p.suggestions.length, 2);
+  assert.equal(p.stats.attempts, 2);
+  assert.equal(p.stats.parseError, undefined);
+});
+
+test("a usable first answer is not asked for again", async () => {
+  const site = fakeSite(); env(site);
+  let calls = 0;
+  await runOnce({ now: NOW, deps: { ...deps(site), chat: async () => { calls++; return { text: modelAnswer, finish: "stop" }; } } });
+  assert.equal(calls, 1);
+  assert.equal(site.submitted[0].stats.attempts, 1);
+});
+
+test("two cut-off answers: the proposal says the answer hit the token limit", async () => {
+  const site = fakeSite(); env(site);
+  let calls = 0;
+  const r = await runOnce({ now: NOW, deps: { ...deps(site), chat: async () => { calls++; return { text: '{"summary":"x","suggestions":[{"type":"set-dek"', finish: "length" }; } } });
+  assert.equal(calls, 2);
+  assert.equal(r.error, undefined);
+  const p = site.submitted[0];
+  assert.equal(p.suggestions.length, 0);
+  assert.equal(p.stats.attempts, 2);
+  assert.match(p.stats.parseError, /token limit/);
+});
+
+test("chat asks for a 32000-token reply by default, MAX_TOKENS overrides it, and withMeta returns why it stopped", async () => {
+  const { chat } = await import("../lib/ai.mjs");
+  const sent = [];
+  const fetch = async (url, init) => {
+    sent.push(JSON.parse(init.body));
+    return new Response(JSON.stringify({ choices: [{ message: { content: "hi" }, finish_reason: "length" }], usage: { completion_tokens: 5 } }), { status: 200 });
+  };
+  process.env.AI_API_KEY = "k";
+  assert.equal(await chat("s", "u", { fetch }), "hi");
+  assert.equal(sent[0].max_tokens, 32000);
+  process.env.MAX_TOKENS = "12000";
+  try {
+    assert.deepEqual(await chat("s", "u", { fetch, withMeta: true }), { text: "hi", finish: "length", usage: { completion_tokens: 5 } });
+    assert.equal(sent[1].max_tokens, 12000);
+    await chat("s", "u", { fetch, maxTokens: 1500 });
+    assert.equal(sent[2].max_tokens, 1500, "an explicit maxTokens (ask) wins");
+  } finally {
+    delete process.env.MAX_TOKENS;
+  }
+});
+
 test("second run same day is refused", async () => {
   const site = fakeSite({ duplicateDates: ["2026-12-23"] }); env(site);
   const r = await runOnce({ now: NOW, deps: deps(site) });
